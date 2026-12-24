@@ -162,9 +162,17 @@ Some checkpoints are very large. Their names and hashes are recorded in
 The files under [checkpoints/lfs/](checkpoints/lfs/) are only pointer
 placeholders, not usable checkpoint downloads.
 
-Before a public checkpoint download can work, the actual checkpoint objects
-must be uploaded to GitHub LFS or another suitable release/archive location,
-with download links and checksums documented.
+Five presentation/key checkpoints are available as split download chunks in the
+[checkpoints-v1 release](https://github.com/erKrishna26/PNPL-Competetion-2026---MindReaders-2.0/releases/tag/checkpoints-v1).
+Download every `*.part-*` file for the checkpoint you need, put them in one
+directory, and run:
+
+```bash
+python checkpoints/assemble_checkpoints.py /path/to/downloaded/chunks /path/to/output
+```
+
+The script rejoins the chunks and verifies each reconstructed checkpoint
+against [checkpoints/CHECKPOINT_MANIFEST.csv](checkpoints/CHECKPOINT_MANIFEST.csv).
 
 ## Using the repository
 
