@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """
 LibriBrain 2026: Leak-Free 80:20 Stacking Pipeline for 3 Base Models
 Fixes:
@@ -26,16 +29,16 @@ warnings.filterwarnings("ignore")
 # =====================================================================
 # 1. USER PATHS & GLOBAL HYPERPARAMETERS
 # =====================================================================
-REPO_ROOT     = "/home/dahlia/pnpl/dascoli-word-decoding"
-DATA_PATH     = "/home/dahlia/pnpl/libribrain_data/deep_track"
-VOCAB_EMB_PT  = "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
+REPO_ROOT     = str(PNPL_ROOT) + '/dascoli-word-decoding'
+DATA_PATH     = str(PNPL_ROOT) + '/libribrain_data/deep_track'
+VOCAB_EMB_PT  = str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
 
 FEATURE_CACHE = Path(
-    "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli"
+    str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli'
     "/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding"
 )
 
-STACK_ROOT    = Path("/home/dahlia/pnpl/pnpl_ashmitaa/stacking_80_20_exp")
+STACK_ROOT    = Path(str(PNPL_ROOT) + '/pnpl_ashmitaa/stacking_80_20_exp')
 CACHE_DIR     = STACK_ROOT / "cache"
 CKPT_DIR      = STACK_ROOT / "checkpoints"
 META_DIR      = STACK_ROOT / "meta_features"
@@ -127,7 +130,7 @@ def norm_w(w):
     return str(w).strip().lower().replace("\u2019", "'").replace("'", "'")
 
 if not os.path.exists(VOCAB_EMB_PT):
-    alt_pt = "/home/dahlia/pnpl/pnpl_forward/t5_large_vocab_embeddings.pt"
+    alt_pt = str(PNPL_ROOT) + '/pnpl_forward/t5_large_vocab_embeddings.pt'
     if os.path.exists(alt_pt):
         VOCAB_EMB_PT = alt_pt
 

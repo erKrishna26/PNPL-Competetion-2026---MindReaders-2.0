@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """Grid over different configurations.
 """
 
@@ -13,7 +16,7 @@ update = {
     "use_transformer": True,
     "use_target_scaler": False,
     # "data.feature.model_name": "google/mt5-large",
-    # "data.feature": {"name":"FastTextEmbedding", "model_folder": "/data/home/sdascoli/word2vec", "aggregation": "trigger", "infra": {"folder": default_config["infra"]["folder"]}},
+    # "data.feature": {"name":"FastTextEmbedding", "model_folder": "/path/to/word2vec", "aggregation": "trigger", "infra": {"folder": default_config["infra"]["folder"]}},
     # "transformer_config.heads": 6,
 }
 updated_config = update_config(default_config, update)

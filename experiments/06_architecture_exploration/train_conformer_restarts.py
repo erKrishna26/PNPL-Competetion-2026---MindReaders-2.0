@@ -1,9 +1,12 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 
 import sys
-for p in ["/home/dahlia/pnpl/dascoli-word-decoding",
-          "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-          "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain",
-          "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026"]:
+for p in [str(PNPL_ROOT) + '/dascoli-word-decoding',
+          str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+          str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain',
+          str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026']:
     if p not in sys.path: sys.path.insert(0, p)
 
 import torchaudio
@@ -79,9 +82,9 @@ warnings.filterwarnings("ignore")
 # =====================================================================
 # 1. USER SETTINGS & ENVIRONMENT PATHS
 # =====================================================================
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
-DATA_PATH = "/home/dahlia/pnpl/libribrain_data/deep_track"
-WORK_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026")
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
+DATA_PATH = str(PNPL_ROOT) + '/libribrain_data/deep_track'
+WORK_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026')
 RUN_NAME = "conformer_50_epochs_restarts"
 
 N_EPOCHS = 50
@@ -99,9 +102,9 @@ FINAL_GELU = False
 RUNS_DIR = WORK_DIR / "runs_msnn_fresh"
 CACHE_DIR = RUNS_DIR / "cache"
 FEATURE_CACHE = CACHE_DIR / "sentence_decoding"
-RUN_DIR = Path("/home/dahlia/pnpl/pnpl_forward/conformer_results") / RUN_NAME
+RUN_DIR = Path(str(PNPL_ROOT) + '/pnpl_forward/conformer_results') / RUN_NAME
 
-for d in (WORK_DIR, RUNS_DIR, CACHE_DIR, FEATURE_CACHE, Path("/home/dahlia/pnpl/pnpl_forward/conformer_results"), RUN_DIR):
+for d in (WORK_DIR, RUNS_DIR, CACHE_DIR, FEATURE_CACHE, Path(str(PNPL_ROOT) + '/pnpl_forward/conformer_results'), RUN_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 if "kenlm" not in sys.modules or not hasattr(sys.modules["kenlm"], "State"):

@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 import os, sys, time, copy, types
 from pathlib import Path
 import numpy as np
@@ -9,9 +12,9 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path: sys.path.insert(0, p)
 
@@ -26,13 +29,13 @@ import sentence_decoding.main as sd_main
 from neuraltrain.models.simpleconv import SimpleConvTimeAggConfig, SimpleConvTimeAgg
 from neuraltrain.models.transformer import TransformerEncoderConfig
 
-DATA_PATH = "/home/dahlia/pnpl/libribrain_data/deep_track"
-CACHE_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_dascoli_fresh/cache")
-FEATURE_CACHE = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding")
+DATA_PATH = str(PNPL_ROOT) + '/libribrain_data/deep_track'
+CACHE_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_dascoli_fresh/cache')
+FEATURE_CACHE = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding')
 
-CKPT_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/best_dascoli_official.ckpt"
-POS_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt"
-EMB_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
+CKPT_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/best_dascoli_official.ckpt'
+POS_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt'
+EMB_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
 
 VOCAB = LIBRIBRAIN100_50_WORD_VOCABULARY
 def norm_w(w): return str(w).strip().lower().replace("’", "'").replace("'", "")
@@ -222,7 +225,7 @@ for boost in [1.05, 1.10, 1.15, 1.20, 1.30, 1.50]:
     print(f"Starved Boost {boost:.2f}x -> Macro BAcc@10 = {m:.2f}% (Delta: {delta:+.2f}%) | 'a': {pw.get('a', 0)*100:.1f}%, 'the': {pw.get('the', 0)*100:.1f}%")
 
 # Save aligned logits to file on server for rapid testing
-np.save("/home/dahlia/pnpl/pnpl_ashmitaa/val_aligned_logits.npy", val_logits)
-with open("/home/dahlia/pnpl/pnpl_ashmitaa/val_aligned_words.txt", "w") as f:
+np.save(str(PNPL_ROOT) + '/pnpl_ashmitaa/val_aligned_logits.npy', val_logits)
+with open(str(PNPL_ROOT) + '/pnpl_ashmitaa/val_aligned_words.txt', "w") as f:
     f.write("\n".join(valid_words_list))
 print("\nSaved aligned validation cache for instant zero-GPU parameter sweeps!")

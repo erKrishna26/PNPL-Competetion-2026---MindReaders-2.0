@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 LibriBrain100: Pristine d'Ascoli Architecture with Auxiliary Cross-Entropy Loss
 Settings:
@@ -7,7 +11,7 @@ Settings:
 - Saves best checkpoint as: best_ce_1.ckpt
 - Saves last checkpoint as: last_ce_1.ckpt
 - Hardware: Blackwell RTX PRO 6000 GPU 0, bf16-mixed
-- Results Path: /home/dahlia/pnpl/pnpl_forward/dascoli_ce_05_results/
+- Results Path: /path/to/pnpl/pnpl_forward/dascoli_ce_05_results/
 """
 import os
 import sys
@@ -24,9 +28,9 @@ warnings.filterwarnings("ignore")
 # =====================================================================
 # 1. USER SETTINGS & ENVIRONMENT PATHS
 # =====================================================================
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
-DATA_PATH = "/home/dahlia/pnpl/libribrain_data/deep_track"
-WORK_DIR = Path("/home/dahlia/pnpl/pnpl_ashmitaa")
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
+DATA_PATH = str(PNPL_ROOT) + '/libribrain_data/deep_track'
+WORK_DIR = Path(str(PNPL_ROOT) + '/pnpl_ashmitaa')
 RUN_NAME = "dascoli_ce_1_ep20"
 
 N_EPOCHS = 20
@@ -42,8 +46,8 @@ N_SUBJECTS = 40
 SHUFFLE_SEED = 1234
 FINAL_GELU = False
 
-CACHE_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_dascoli_fresh/cache")
-FEATURE_CACHE = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding")
+CACHE_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_dascoli_fresh/cache')
+FEATURE_CACHE = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding')
 RUN_DIR = WORK_DIR / "dascoli_ce_1_results"
 
 for d in (WORK_DIR, CACHE_DIR, FEATURE_CACHE, RUN_DIR):
@@ -259,7 +263,7 @@ pl.Trainer = PatchedTrainer
 # 9. CONFIGURATION & VOCABULARY
 # =====================================================================
 from sentence_decoding.grids.libribrain100 import LIBRIBRAIN100_50_WORD_VOCABULARY
-vocab_matrix = torch.load('/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt', map_location='cpu', weights_only=False)
+vocab_matrix = torch.load(str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt', map_location='cpu', weights_only=False)
 def norm_w(w): return str(w).strip().lower().replace("\u2019", "'").replace("'", "'")
 lookup = {norm_w(k): v.float() for k, v in vocab_matrix.items()}
 for k, v in vocab_matrix.items(): lookup.setdefault(norm_w(k).replace("'", ""), v.float())

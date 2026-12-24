@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """
 ========================================================================================
 LibriBrain 2026 (Deep Track) — 100 Hz Original d'Ascoli Word Model
@@ -42,8 +45,8 @@ warnings.filterwarnings("ignore")
 # --------------------------------------------------------------------------------------
 # 1. ENVIRONMENT & REPOSITORY ROOT SETUP
 # --------------------------------------------------------------------------------------
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
-WORK_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/dascoli_orginal_100Hz")
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
+WORK_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/dascoli_orginal_100Hz')
 RUNS_DIR = WORK_DIR / "runs_100hz"
 CACHE_DIR = RUNS_DIR / "cache"
 FEATURE_CACHE = CACHE_DIR / "sentence_decoding"
@@ -70,8 +73,8 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0,1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["DATAPATH"] = "/home/dahlia/pnpl/libribrain_data"
-os.environ["LIBRIBRAIN100_PATH"] = "/home/dahlia/pnpl/libribrain_data/deep_track" if os.path.exists("/home/dahlia/pnpl/libribrain_data/deep_track") else "/home/dahlia/pnpl/libribrain_data"
+os.environ["DATAPATH"] = str(PNPL_ROOT) + '/libribrain_data'
+os.environ["LIBRIBRAIN100_PATH"] = str(PNPL_ROOT) + '/libribrain_data/deep_track' if os.path.exists(str(PNPL_ROOT) + '/libribrain_data/deep_track') else str(PNPL_ROOT) + '/libribrain_data'
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ.setdefault("NCCL_DEBUG", "WARN")
@@ -107,8 +110,8 @@ N_EPOCHS = 12
 LR = 1.5e-4
 TARGET_TIME_POINTS = 300     # 3.0 seconds at 100 Hz
 
-POS_PATH = "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/t5_large_vocab_embeddings.pt"
+POS_PATH = str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/t5_large_vocab_embeddings.pt'
 OUTPUT_SUBMISSION = SUBMISSIONS_DIR / "submission_dascoli_100hz_legitimate.csv"
 
 VOCAB = load_vocabulary("primary")

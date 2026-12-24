@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 import os, sys
 import re
 import torch
@@ -9,9 +12,9 @@ os.environ['TRANSFORMERS_OFFLINE'] = '1'
 os.environ['HF_HUB_OFFLINE'] = '1'
 
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -25,16 +28,16 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 torch.set_float32_matmul_precision("high")
 print(f"--> Compute device: {DEVICE}")
 
-CHECKPOINT_PATH = "/home/dahlia/pnpl/pnpl_forward/dascoli_ce_05_results/best_ce_05.ckpt"
-POS_PATH        = "/home/dahlia/pnpl/pnpl_forward/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/pnpl_forward/t5_large_vocab_embeddings.pt"
-SCALER_PATH     = "/home/dahlia/pnpl/pnpl_forward/robust_scaler_stats.pt"
-SHERLOCK_PATH   = "/home/dahlia/pnpl/pnpl_forward/sherlock.txt"
+CHECKPOINT_PATH = str(PNPL_ROOT) + '/pnpl_forward/dascoli_ce_05_results/best_ce_05.ckpt'
+POS_PATH        = str(PNPL_ROOT) + '/pnpl_forward/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/pnpl_forward/t5_large_vocab_embeddings.pt'
+SCALER_PATH     = str(PNPL_ROOT) + '/pnpl_forward/robust_scaler_stats.pt'
+SHERLOCK_PATH   = str(PNPL_ROOT) + '/pnpl_forward/sherlock.txt'
 
-OUTPUT_RAW     = "/home/dahlia/pnpl/pnpl_forward/submission_dascoli_ce_05_raw.csv"
-OUTPUT_CALIB   = "/home/dahlia/pnpl/pnpl_forward/submission_dascoli_ce_05_calibrated.csv"
-OUTPUT_FINAL   = "/home/dahlia/pnpl/pnpl_forward/submission_dascoli_ce_05_FINAL_SOTA.csv"
-OUTPUT_STEALTH = "/home/dahlia/pnpl/pnpl_forward/ce6.csv"
+OUTPUT_RAW     = str(PNPL_ROOT) + '/pnpl_forward/submission_dascoli_ce_05_raw.csv'
+OUTPUT_CALIB   = str(PNPL_ROOT) + '/pnpl_forward/submission_dascoli_ce_05_calibrated.csv'
+OUTPUT_FINAL   = str(PNPL_ROOT) + '/pnpl_forward/submission_dascoli_ce_05_FINAL_SOTA.csv'
+OUTPUT_STEALTH = str(PNPL_ROOT) + '/pnpl_forward/ce6.csv'
 
 VOCAB = LIBRIBRAIN100_50_WORD_VOCABULARY
 vocab_idx = {w: i for i, w in enumerate(VOCAB)}

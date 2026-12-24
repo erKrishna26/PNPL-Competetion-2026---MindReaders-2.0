@@ -1,12 +1,15 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 import os, sys, re, mne, torch, numpy as np, pandas as pd
 
 os.environ['TRANSFORMERS_OFFLINE'] = '1'
 os.environ['HF_HUB_OFFLINE'] = '1'
 
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -20,13 +23,13 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 torch.set_float32_matmul_precision("high")
 print(f"--> Compute device: {DEVICE}")
 
-CHECKPOINT_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1/best.ckpt"
-POS_PATH        = "/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
-SCALER_PATH     = "/home/dahlia/pnpl/pnpl_ashmitaa/robust_scaler_stats.pt"
-SHERLOCK_PATH   = "/home/dahlia/pnpl/pnpl_ashmitaa/sherlock.txt"
+CHECKPOINT_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1/best.ckpt'
+POS_PATH        = str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
+SCALER_PATH     = str(PNPL_ROOT) + '/pnpl_ashmitaa/robust_scaler_stats.pt'
+SHERLOCK_PATH   = str(PNPL_ROOT) + '/pnpl_ashmitaa/sherlock.txt'
 
-OUT_DIR        = "/home/dahlia/pnpl/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1"
+OUT_DIR        = str(PNPL_ROOT) + '/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1'
 OUTPUT_RAW     = f"{OUT_DIR}/submission_mdsiglip_raw_corrected.csv"
 OUTPUT_CALIB   = f"{OUT_DIR}/submission_mdsiglip_calibrated_corrected.csv"
 OUTPUT_FINAL   = f"{OUT_DIR}/submission_mdsiglip_final_corrected.csv"

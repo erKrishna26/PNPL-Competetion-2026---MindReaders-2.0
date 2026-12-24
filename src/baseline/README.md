@@ -64,9 +64,9 @@ pip install pnpl lightning wandb x_transformers kenlm transformers sentencepiece
 Set paths for data, caches, and results:
 
 ```bash
-export SAVEPATH=/Users/hans/dascoli/runs
-export DATAPATH=/Users/hans/dascoli/data
-export LIBRIBRAIN100_PATH=/Users/hans/dascoli/libribrain100
+export SAVEPATH=/path/to
+export DATAPATH=/path/to
+export LIBRIBRAIN100_PATH=/path/to
 
 mkdir -p "$SAVEPATH/cache" "$SAVEPATH/results" "$DATAPATH" "$LIBRIBRAIN100_PATH"
 ```

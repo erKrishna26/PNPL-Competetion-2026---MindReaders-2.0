@@ -1,6 +1,9 @@
 #!/usr/bin/env python
 """Train, evaluate, and infer the d'Ascoli + MSNN word classifier on GPU 1."""
 from __future__ import annotations
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 
 import argparse
 import json
@@ -21,11 +24,11 @@ for key, value in {
 }.items():
     os.environ[key] = value
 
-REPO_ROOT = Path("/home/dahlia/pnpl/dascoli-word-decoding")
-DATA_PATH = Path("/home/dahlia/pnpl/libribrain_data/deep_track")
-POSITION_PATH = Path("/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt")
+REPO_ROOT = Path(str(PNPL_ROOT) + '/dascoli-word-decoding')
+DATA_PATH = Path(str(PNPL_ROOT) + '/libribrain_data/deep_track')
+POSITION_PATH = Path(str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt')
 WORD_EMBEDDINGS_PATH = Path(
-    "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
 )
 HOLDOUT_DATA_PATH = WORKSPACE / "data" / "competition_holdout"
 OUTPUT_DIR = WORKSPACE / "results" / "dascoli_msnn_ce_60ep"

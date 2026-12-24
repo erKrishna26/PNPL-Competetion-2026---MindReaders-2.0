@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 generate_stacking_holdout.py
 ============================
@@ -23,12 +27,12 @@ import mne
 from torch.nn.parameter import UninitializedParameter
 
 # Path imports
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
 for p in [
     f"{REPO_ROOT}/neuralset", f"{REPO_ROOT}/neuraltrain", REPO_ROOT,
-    "/home/dahlia/dascoli-word-decoding",
-    "/home/dahlia/dascoli-word-decoding/neuralset",
-    "/home/dahlia/dascoli-word-decoding/neuraltrain"
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding',
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path and os.path.exists(p):
         sys.path.insert(0, p)
@@ -45,14 +49,14 @@ print(f"--> Compute device: {DEVICE}")
 # -------------------------------------------------------------
 # 1. FILE PATHS
 # -------------------------------------------------------------
-CKPT_DIR        = "/home/dahlia/pnpl/pnpl_ashmitaa/stacking_80_20_exp/checkpoints"
-POS_PATH        = "/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
-SCALER_PATH     = "/home/dahlia/pnpl/pnpl_ashmitaa/robust_scaler_stats.pt"
-WORD_STITCHED   = "/home/dahlia/pnpl/word_holdout_stitched.pt"
-SHERLOCK_PATH   = "/home/dahlia/pnpl/pnpl_ashmitaa/sherlock.txt"
+CKPT_DIR        = str(PNPL_ROOT) + '/pnpl_ashmitaa/stacking_80_20_exp/checkpoints'
+POS_PATH        = str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
+SCALER_PATH     = str(PNPL_ROOT) + '/pnpl_ashmitaa/robust_scaler_stats.pt'
+WORD_STITCHED   = str(PNPL_ROOT) + '/word_holdout_stitched.pt'
+SHERLOCK_PATH   = str(PNPL_ROOT) + '/pnpl_ashmitaa/sherlock.txt'
 
-OUT_DIR = "/home/dahlia/pnpl/pnpl_ashmitaa"
+OUT_DIR = str(PNPL_ROOT) + '/pnpl_ashmitaa'
 OUTPUT_ORIGINAL = f"{OUT_DIR}/submission_stacking_base_original.csv"
 OUTPUT_CE05     = f"{OUT_DIR}/submission_stacking_base_ce05.csv"
 OUTPUT_MDSIGLIP = f"{OUT_DIR}/submission_stacking_base_mdsiglip.csv"

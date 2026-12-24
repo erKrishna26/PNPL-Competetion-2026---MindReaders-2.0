@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 # Copyright (c) Meta Platforms, Inc. and affiliates.
 # All rights reserved.
 #
@@ -819,7 +822,7 @@ def test_ctrllabs2024() -> None:
     events = ns.data.StudyLoader(
         name=name,
         install=False,
-        path="/private/home/agramfort/work/src/emg2qwerty/bids_data",
+        path="/path/to/bids_data",
         n_timelines=2,
     ).build()
     assert len(events) == 9322

@@ -1,3 +1,7 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 train_with_stitching.py  —  Preprocessing-aligned training for LibriBrain 2026
 ==============================================================================
@@ -51,7 +55,7 @@ USAGE:
     python train_with_stitching.py
     python train_with_stitching.py --no-iir-filter     # test scaler fix only
     python train_with_stitching.py --no-global-scaler  # test filter fix only
-    python train_with_stitching.py --output-dir /home/dahlia/pnpl/pnpl_ashmitaa/runs/stitching_aligned
+    python train_with_stitching.py --output-dir /path/to/pnpl/pnpl_ashmitaa/runs/stitching_aligned
 """
 
 import os, sys, copy, logging, argparse
@@ -63,7 +67,7 @@ import mne
 import sklearn.preprocessing
 
 # ── Python path ────────────────────────────────────────────────────────────────
-REPO = '/home/dahlia/pnpl/dascoli-word-decoding'
+REPO = str(PNPL_ROOT) + '/dascoli-word-decoding'
 for p in [REPO, f'{REPO}/neuralset', f'{REPO}/neuraltrain']:
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -77,9 +81,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger('train_stitching')
 
-SCALER_PATH = '/home/dahlia/pnpl/pnpl_ashmitaa/robust_scaler_stats.pt'
+SCALER_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/robust_scaler_stats.pt'
 if not os.path.exists(SCALER_PATH):
-    SCALER_PATH = '/home/dahlia/krishna_pnpl_2026/my_work_on_dascoli/robust_scaler_stats.pt'
+    SCALER_PATH = str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/my_work_on_dascoli/robust_scaler_stats.pt'
 
 # Global scaler arrays (cached in memory)
 _G_CENTER = None
@@ -190,7 +194,7 @@ def main():
     parser = argparse.ArgumentParser(description='Train with holdout-aligned preprocessing')
     parser.add_argument('--no-iir-filter', action='store_true', help='Keep default FIR filter')
     parser.add_argument('--no-global-scaler', action='store_true', help='Keep per-run sklearn scaler')
-    parser.add_argument('--output-dir', default='/home/dahlia/pnpl/pnpl_ashmitaa/runs/stitching_aligned')
+    parser.add_argument('--output-dir', default=str(PNPL_ROOT) + '/pnpl_ashmitaa/runs/stitching_aligned')
     parser.add_argument('--n-epochs', type=int, default=20)
     parser.add_argument('--batch-size', type=int, default=128)
     args = parser.parse_args()
@@ -247,7 +251,7 @@ def main():
 
     cfg["data"].update(
         cache=str(CACHE),
-        data_path="/home/dahlia/pnpl/libribrain_data/deep_track",
+        data_path=str(PNPL_ROOT) + '/libribrain_data/deep_track',
         query="subject == 'LibriBrain100/0'",
         batch_size=args.batch_size,
         batch_size_eval=args.batch_size,

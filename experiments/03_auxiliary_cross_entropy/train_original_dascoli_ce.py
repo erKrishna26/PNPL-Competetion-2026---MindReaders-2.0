@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """
 LibriBrain100: d'Ascoli word decoding + surgical Multi-Scale CNN (MSNN) encoder
 Hardware: Dual Blackwell RTX PRO 6000 GPUs, PyTorch Lightning DDP, bf16-mixed.
@@ -18,9 +21,9 @@ warnings.filterwarnings("ignore")
 # =====================================================================
 # 1. USER SETTINGS & ENVIRONMENT PATHS
 # =====================================================================
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
-DATA_PATH = "/home/dahlia/pnpl/libribrain_data/deep_track"
-WORK_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026")
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
+DATA_PATH = str(PNPL_ROOT) + '/libribrain_data/deep_track'
+WORK_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026')
 RUN_NAME = os.environ.get("RUN_NAME", "dascoli_ce_ddp_v1")
 
 N_EPOCHS = 50
@@ -37,7 +40,7 @@ FINAL_GELU = False
 
 RUNS_DIR = WORK_DIR / "runs_dascoli_fresh"
 CACHE_DIR = RUNS_DIR / "cache"
-FEATURE_CACHE = Path("/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding")
+FEATURE_CACHE = Path(str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding')
 RUN_DIR = RUNS_DIR / "results" / RUN_NAME
 
 for d in (WORK_DIR, RUNS_DIR, CACHE_DIR, FEATURE_CACHE, RUN_DIR):
@@ -255,7 +258,7 @@ pl.Trainer = PatchedTrainer
 
 import torch.nn.functional as F
 from sentence_decoding.grids.libribrain100 import LIBRIBRAIN100_50_WORD_VOCABULARY
-vocab_matrix = torch.load('/home/dahlia/pnpl/pnpl_forward/t5_large_vocab_embeddings.pt', map_location='cpu', weights_only=False)
+vocab_matrix = torch.load(str(PNPL_ROOT) + '/pnpl_forward/t5_large_vocab_embeddings.pt', map_location='cpu', weights_only=False)
 def norm_w(w): return str(w).strip().lower().replace("\u2019", "'").replace("'", "'")
 lookup = {norm_w(k): v.float() for k, v in vocab_matrix.items()}
 for k, v in vocab_matrix.items(): lookup.setdefault(norm_w(k).replace("'", ""), v.float())

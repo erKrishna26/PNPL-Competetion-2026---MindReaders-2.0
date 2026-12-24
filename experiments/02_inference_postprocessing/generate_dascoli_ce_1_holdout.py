@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 import os, sys, re
 import torch
 import numpy as np
@@ -9,9 +12,9 @@ os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['CUDA_VISIBLE_DEVICES'] = '1'
 
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -25,7 +28,7 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 torch.set_float32_matmul_precision("high")
 print(f"--> Compute device: {DEVICE} (Physical GPU {torch.cuda.get_device_name(0)})")
 
-WORK_DIR = "/home/dahlia/pnpl/pnpl_ashmitaa"
+WORK_DIR = str(PNPL_ROOT) + '/pnpl_ashmitaa'
 CHECKPOINT_PATH = f"{WORK_DIR}/dascoli_ce_1_results/best.ckpt"
 POS_PATH        = f"{WORK_DIR}/neuromag_pos_canonical.pt"
 EMBEDDINGS_PATH = f"{WORK_DIR}/t5_large_vocab_embeddings.pt"

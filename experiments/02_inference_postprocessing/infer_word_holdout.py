@@ -1,9 +1,13 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 infer_word_holdout.py
 =====================
-Runs official d'Ascoli model inference on /home/dahlia/pnpl/word_holdout_stitched.pt:
-1. Uses official best checkpoint: /home/dahlia/pnpl/pnpl_ashmitaa/best_dascoli_official.ckpt
+Runs official d'Ascoli model inference on /path/to/pnpl/word_holdout_stitched.pt:
+1. Uses official best checkpoint: /path/to/pnpl/pnpl_ashmitaa/best_dascoli_official.ckpt
 2. Uses exact same architecture: SimpleConvTimeAgg + 16-layer Transformer + Learned SigLIP Scaling
 3. Generates holdout predictions CSV for the 92 clean-stitched word samples
 4. Compares predictions with the old 0.67 submission for those exact indices (868 to 959).
@@ -16,15 +20,15 @@ from torch.nn.parameter import UninitializedParameter
 
 # Path imports for official dascoli repo
 for p in [
-    "/home/dahlia/dascoli-word-decoding",
-    "/home/dahlia/dascoli-word-decoding/neuralset",
-    "/home/dahlia/dascoli-word-decoding/neuraltrain",
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding/neuralset",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding/neuraltrain"
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding',
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(WORKSPACE_ROOT) + '/dascoli-word-decoding/neuraltrain',
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding/neuralset',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path and os.path.exists(p):
         sys.path.insert(0, p)
@@ -40,14 +44,14 @@ DEVICE = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 torch.set_float32_matmul_precision("high")
 print(f"--> Compute device: {DEVICE}")
 
-CHECKPOINT_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/best_dascoli_official.ckpt"
-POS_PATH        = "/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt"
-INPUT_PT        = "/home/dahlia/pnpl/word_holdout_stitched.pt"
+CHECKPOINT_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/best_dascoli_official.ckpt'
+POS_PATH        = str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt'
+INPUT_PT        = str(PNPL_ROOT) + '/word_holdout_stitched.pt'
 
-OUTPUT_RAW   = "/home/dahlia/pnpl/pnpl_ashmitaa/word_holdout_raw.csv"
-OUTPUT_CALIB = "/home/dahlia/pnpl/pnpl_ashmitaa/word_holdout_calib.csv"
-OUTPUT_PSEUDO = "/home/dahlia/pnpl/pnpl_ashmitaa/word_holdout_pseudo_sentence.csv"
+OUTPUT_RAW   = str(PNPL_ROOT) + '/pnpl_ashmitaa/word_holdout_raw.csv'
+OUTPUT_CALIB = str(PNPL_ROOT) + '/pnpl_ashmitaa/word_holdout_calib.csv'
+OUTPUT_PSEUDO = str(PNPL_ROOT) + '/pnpl_ashmitaa/word_holdout_pseudo_sentence.csv'
 
 VOCAB = LIBRIBRAIN100_50_WORD_VOCABULARY
 vocab_idx = {w: i for i, w in enumerate(VOCAB)}
@@ -202,9 +206,9 @@ print("\n" + "=" * 70)
 print("--> 6. Comparison with Old 0.67 Submission (Rows 868 to 959):")
 print("=" * 70)
 
-OLD_67_PATH = "/home/dahlia/krishna_pnpl_2026/my_work_on_dascoli/submission_0.67.csv"
+OLD_67_PATH = str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/my_work_on_dascoli/submission_0.67.csv'
 if not os.path.exists(OLD_67_PATH):
-    OLD_67_PATH = "/home/dahlia/pnpl/submission_0.67.csv"
+    OLD_67_PATH = str(PNPL_ROOT) + '/submission_0.67.csv'
 
 if os.path.exists(OLD_67_PATH):
     df_old = pd.read_csv(OLD_67_PATH)

@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """
 ========================================================================================
 OFFICIAL D'ASCOLI LIBRIBRAIN AT 100 Hz (JUMBLED / SHUFFLED PER EPOCH)
@@ -24,13 +27,13 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["DATAPATH"] = "/home/dahlia/pnpl/libribrain_data"
-os.environ["LIBRIBRAIN100_PATH"] = "/home/dahlia/pnpl/libribrain_data/deep_track" if os.path.exists("/home/dahlia/pnpl/libribrain_data/deep_track") else "/home/dahlia/pnpl/libribrain_data"
+os.environ["DATAPATH"] = str(PNPL_ROOT) + '/libribrain_data'
+os.environ["LIBRIBRAIN100_PATH"] = str(PNPL_ROOT) + '/libribrain_data/deep_track' if os.path.exists(str(PNPL_ROOT) + '/libribrain_data/deep_track') else str(PNPL_ROOT) + '/libribrain_data'
 
 warnings.filterwarnings("ignore")
 
-REPO_ROOT = "/home/dahlia/pnpl/dascoli-word-decoding"
-WORK_DIR = Path("/home/dahlia/pnpl/krishna_pnpl/dascoli_orginal_100Hz")
+REPO_ROOT = str(PNPL_ROOT) + '/dascoli-word-decoding'
+WORK_DIR = Path(str(PNPL_ROOT) + '/krishna_pnpl/dascoli_orginal_100Hz')
 RUNS_DIR = WORK_DIR / "runs_official_100hz"
 CHECKPOINTS_DIR = RUNS_DIR / "checkpoints"
 SUBMISSIONS_DIR = WORK_DIR / "submissions"
@@ -80,8 +83,8 @@ from neuraltrain.models.transformer import TransformerEncoderConfig
 from neuraltrain.losses.losses import SigLipLoss
 from pnpl.competition import load_vocabulary, LibriBrainCompetitionHoldout, write_submission
 
-POS_PATH = "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/neuromag_pos_canonical.pt"
-EMBEDDINGS_PATH = "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli/t5_large_vocab_embeddings.pt"
+POS_PATH = str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/neuromag_pos_canonical.pt'
+EMBEDDINGS_PATH = str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli/t5_large_vocab_embeddings.pt'
 OUTPUT_SUBMISSION = SUBMISSIONS_DIR / "submission_dascoli_official_100hz.csv"
 
 VOCAB = load_vocabulary("primary")

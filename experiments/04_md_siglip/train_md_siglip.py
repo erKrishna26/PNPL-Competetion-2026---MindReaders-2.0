@@ -1,4 +1,8 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 LibriBrain100: d'Ascoli word decoding + MD-SigLIP (Margin-Regularized Duplicate-aware SigLIP)
 Paper: arXiv:2608.16975 (Wang et al., 2026)
@@ -16,7 +20,7 @@ Equations:
   L_MD-SigLIP = L_D + lambda_margin * L_margin                    (eq. 8)
 
 Architecture: original d'Ascoli SimpleConvTimeAgg + TransformerEncoder (no MSNN, no CE head).
-Run directory: /home/dahlia/pnpl/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1/
+Run directory: /path/to/pnpl/pnpl_ashmitaa/runs_mdsigliip/results/dascoli_mdsigliip_v1/
 Hardware: Dual Blackwell RTX PRO 6000 GPUs, PyTorch Lightning DDP, bf16-mixed.
 """
 import os
@@ -33,11 +37,11 @@ warnings.filterwarnings("ignore")
 # =====================================================================
 # 1. USER SETTINGS & PATHS
 # =====================================================================
-REPO_ROOT  = "/home/dahlia/pnpl/dascoli-word-decoding"   # original d'Ascoli repo only
-DATA_PATH  = "/home/dahlia/pnpl/libribrain_data/deep_track"
+REPO_ROOT  = str(PNPL_ROOT) + '/dascoli-word-decoding'   # original d'Ascoli repo only
+DATA_PATH  = str(PNPL_ROOT) + '/libribrain_data/deep_track'
 
 # ── Ashmitaa's folder ──────────────────────────────────────────────
-ASHMITAA_ROOT = Path("/home/dahlia/pnpl/pnpl_ashmitaa")
+ASHMITAA_ROOT = Path(str(PNPL_ROOT) + '/pnpl_ashmitaa')
 RUNS_DIR      = ASHMITAA_ROOT / "runs_mdsigliip"
 RUN_NAME      = os.environ.get("RUN_NAME", "dascoli_mdsigliip_v1")
 RUN_DIR       = RUNS_DIR / "results" / RUN_NAME
@@ -46,7 +50,7 @@ CACHE_DIR     = RUNS_DIR / "cache"
 # Feature cache: reuse preprocessed MEG/text features from existing run
 # (read-only; no data is written here)
 FEATURE_CACHE = Path(
-    "/home/dahlia/pnpl/krishna_pnpl/working_with_dascoli"
+    str(PNPL_ROOT) + '/krishna_pnpl/working_with_dascoli'
     "/work_09.10.2026/runs_msnn_fresh/cache/sentence_decoding"
 )
 

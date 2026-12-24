@@ -1,13 +1,16 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 import os, sys, re, types, warnings
 import pandas as pd
 import numpy as np
 
 warnings.filterwarnings("ignore")
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain'
 ]:
     if p not in sys.path: sys.path.insert(0, p)
 
@@ -22,12 +25,12 @@ holdout = LibriBrainCompetitionHoldout(track="deep")
 meta = pd.DataFrame(holdout.metadata)
 
 # Paths to models
-PATH_CONF_FINAL = "/home/dahlia/pnpl/pnpl_forward/ce5.csv"
-PATH_67_FINAL   = "/home/dahlia/pnpl/submission_0.67.csv"
+PATH_CONF_FINAL = str(PNPL_ROOT) + '/pnpl_forward/ce5.csv'
+PATH_67_FINAL   = str(PNPL_ROOT) + '/submission_0.67.csv'
 
-PATH_CONF_CALIB = "/home/dahlia/pnpl/pnpl_forward/submission_conformer_065_calibrated.csv"
-PATH_DASC_CALIB = "/home/dahlia/pnpl/pnpl_forward/submission_dascoli_ce_calibrated.csv"
-SHERLOCK_PATH   = "/home/dahlia/pnpl/pnpl_forward/sherlock.txt"
+PATH_CONF_CALIB = str(PNPL_ROOT) + '/pnpl_forward/submission_conformer_065_calibrated.csv'
+PATH_DASC_CALIB = str(PNPL_ROOT) + '/pnpl_forward/submission_dascoli_ce_calibrated.csv'
+SHERLOCK_PATH   = str(PNPL_ROOT) + '/pnpl_forward/sherlock.txt'
 
 # 1. Load post-bigram models
 df_conf = pd.read_csv(PATH_CONF_FINAL)
@@ -95,7 +98,7 @@ for ep in epochs_unique:
         context_idx = np.argmax(combined)
 
 # Save all submissions
-OUT_DIR = "/home/dahlia/pnpl/pnpl_forward"
+OUT_DIR = str(PNPL_ROOT) + '/pnpl_forward'
 write_submission(f"{OUT_DIR}/ensemble_conf_67_linear_50_50.csv", holdout.indices, p_ens_50_50)
 write_submission(f"{OUT_DIR}/ensemble_conf_67_weighted_40_60.csv", holdout.indices, p_ens_40_60)
 write_submission(f"{OUT_DIR}/ensemble_conf_67_geometric.csv", holdout.indices, p_ens_geom)

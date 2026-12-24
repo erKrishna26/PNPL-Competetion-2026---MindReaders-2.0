@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """
 stitch_full_holdout_raw.py
 ==========================
@@ -27,9 +30,9 @@ import sys, os
 from pathlib import Path
 
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain",
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain',
 ]:
     if p not in sys.path and os.path.exists(p):
         sys.path.insert(0, p)
@@ -194,10 +197,10 @@ def main():
     }
 
     out_paths = [
-        ("/home/dahlia/pnpl/holdout_stitched_raw.pt", full_payload),
-        ("/home/dahlia/pnpl/pnpl_ashmitaa/holdout_stitched_raw.pt", full_payload),
-        ("/home/dahlia/pnpl/word_holdout_stitched_raw.pt", word_payload),
-        ("/home/dahlia/pnpl/pnpl_ashmitaa/word_holdout_stitched_raw.pt", word_payload),
+        (str(PNPL_ROOT) + '/holdout_stitched_raw.pt', full_payload),
+        (str(PNPL_ROOT) + '/pnpl_ashmitaa/holdout_stitched_raw.pt', full_payload),
+        (str(PNPL_ROOT) + '/word_holdout_stitched_raw.pt', word_payload),
+        (str(PNPL_ROOT) + '/pnpl_ashmitaa/word_holdout_stitched_raw.pt', word_payload),
     ]
 
     for path_str, payload in out_paths:

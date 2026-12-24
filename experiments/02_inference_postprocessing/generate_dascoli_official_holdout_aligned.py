@@ -1,3 +1,7 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
+WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", str(Path(PNPL_ROOT).parent))
 """
 generate_dascoli_official_holdout_aligned.py
 =============================================
@@ -44,12 +48,12 @@ os.environ['HF_HUB_OFFLINE']       = '1'
 
 # Path imports for official d'Ascoli repo
 for p in [
-    "/home/dahlia/pnpl/dascoli-word-decoding",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuralset",
-    "/home/dahlia/pnpl/dascoli-word-decoding/neuraltrain",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding/neuralset",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding/neuraltrain"
+    str(PNPL_ROOT) + '/dascoli-word-decoding',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuralset',
+    str(PNPL_ROOT) + '/dascoli-word-decoding/neuraltrain',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding/neuralset',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding/neuraltrain'
 ]:
     if os.path.exists(p) and p not in sys.path:
         sys.path.insert(0, p)
@@ -93,26 +97,26 @@ def resolve_path(candidates):
     raise FileNotFoundError(f"None of the candidate paths exist: {candidates}")
 
 CHECKPOINT_PATH = resolve_path([
-    "/home/dahlia/pnpl/pnpl_ashmitaa/best_dascoli_official.ckpt",
-    "/home/dahlia/pnpl/dascoli-word-decoding-official/best.ckpt",
-    "/home/dahlia/krishna_pnpl_2026/dascoli-word-decoding-official/best.ckpt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/best_dascoli_official.ckpt',
+    str(PNPL_ROOT) + '/dascoli-word-decoding-official/best.ckpt',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/dascoli-word-decoding-official/best.ckpt'
 ])
 POS_PATH = resolve_path([
-    "/home/dahlia/pnpl/pnpl_ashmitaa/neuromag_pos_canonical.pt",
-    "/home/dahlia/krishna_pnpl_2026/my_work_on_dascoli/neuromag_pos_canonical.pt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/neuromag_pos_canonical.pt',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/my_work_on_dascoli/neuromag_pos_canonical.pt'
 ])
 EMBEDDINGS_PATH = resolve_path([
-    "/home/dahlia/pnpl/pnpl_ashmitaa/t5_large_vocab_embeddings.pt",
-    "/home/dahlia/ashmitaa_pnpl_2026/t5_large_vocab_embeddings.pt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/t5_large_vocab_embeddings.pt',
+    str(WORKSPACE_ROOT) + '/ashmitaa_pnpl_2026/t5_large_vocab_embeddings.pt'
 ])
 SCALER_PATH = resolve_path([
-    "/home/dahlia/pnpl/pnpl_ashmitaa/robust_scaler_stats.pt",
-    "/home/dahlia/krishna_pnpl_2026/my_work_on_dascoli/robust_scaler_stats.pt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/robust_scaler_stats.pt',
+    str(WORKSPACE_ROOT) + '/krishna_pnpl_2026/my_work_on_dascoli/robust_scaler_stats.pt'
 ])
 SHERLOCK_PATH = resolve_path([
-    "/home/dahlia/pnpl/pnpl_ashmitaa/sherlock.txt",
-    "/home/dahlia/ashmitaa_pnpl_2026/sherlock.txt",
-    "/home/dahlia/pnpl/pnpl_forward/sherlock.txt"
+    str(PNPL_ROOT) + '/pnpl_ashmitaa/sherlock.txt',
+    str(WORKSPACE_ROOT) + '/ashmitaa_pnpl_2026/sherlock.txt',
+    str(PNPL_ROOT) + '/pnpl_forward/sherlock.txt'
 ])
 
 OUTPUT_RAW   = f"{args.output_prefix}_{args.filter_method}_{args.scaler_mode}_raw.csv"

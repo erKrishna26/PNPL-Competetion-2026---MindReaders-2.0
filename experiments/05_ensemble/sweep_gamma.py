@@ -1,9 +1,12 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 
 import numpy as np
 import pandas as pd
 
-val_logits = np.load('/home/dahlia/pnpl/pnpl_ashmitaa/val_aligned_logits.npy')
-with open('/home/dahlia/pnpl/pnpl_ashmitaa/val_aligned_words.txt') as f:
+val_logits = np.load(str(PNPL_ROOT) + '/pnpl_ashmitaa/val_aligned_logits.npy')
+with open(str(PNPL_ROOT) + '/pnpl_ashmitaa/val_aligned_words.txt') as f:
     valid_words = [line.strip() for line in f]
 
 VOCAB = ['is', 'the', 'a', 'to', 'it', 'i', 'not', 'was', 'we', 'be', 'he', 'that', 'have', 'this', 'they', 'of', 'there', 'and', 'are', 'in', 'but', 'will', 'so', 'all', 'my', 'for', 'she', 'were', 'any', 'really', 'at', 'out', 'our', 'am', 'its', 'had', 'him', 'an', 'very', 'has', 'do', 'can', 'time', 'think', 'good', 'always', 'new', 'people', 'as', 'on']

@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+PNPL_ROOT = os.environ.get("PNPL_ROOT", str(Path.home() / "pnpl"))
 """Grid over different configurations.
 """
 
@@ -22,7 +25,7 @@ default_params = {
     # "reload_checkpoint": "/storage/users/sdascoli/results/sentence_decoding/paper/data.dataset=Armeni2022,usetransformer=True-e99bc806/best.ckpt",
     # "data.feature": {
     #     "name": "FastTextEmbedding",
-    #     "model_folder": "/data/home/sdascoli/word2vec",
+    #     "model_folder": "/path/to/word2vec",
     #     "aggregation": "trigger",
     #     "infra": {"folder": default_config["infra"]["folder"]},
     # },
