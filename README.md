@@ -132,7 +132,7 @@ every machine.
 
 ![Weighted rank ensemble](docs/figures/ashmitaa_21_rank_ensemble.png)
 
-### Final presentation results
+### Team results vs Experiments performed
 
 ![Final presentation results](docs/figures/ashmitaa_22_final_results.png)
 
@@ -140,7 +140,7 @@ every machine.
 
 ![Seven-model validation comparison](docs/figures/krishna_27_seven_model_validation.png)
 
-### Team performance
+### Team results 
 
 ![Team performance](docs/figures/krishna_28_team_performance.png)
 
