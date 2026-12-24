@@ -132,11 +132,11 @@ every machine.
 
 ![Weighted rank ensemble](docs/figures/ashmitaa_21_rank_ensemble.png)
 
-### Final Ashmitaa presentation results
+### Final presentation results
 
 ![Final presentation results](docs/figures/ashmitaa_22_final_results.png)
 
-### Krishna validation comparison
+### 7 models validation comparison
 
 ![Seven-model validation comparison](docs/figures/krishna_27_seven_model_validation.png)
 
