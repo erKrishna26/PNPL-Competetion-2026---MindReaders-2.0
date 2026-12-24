@@ -36,15 +36,29 @@ running a script:
 5. Run the preprocessing or holdout generation step first if the script expects
    prepared inputs.
 
+The scripts use `PNPL_ROOT` and, where needed, `WORKSPACE_ROOT` instead of
+machine-specific absolute paths:
+
+```bash
+export PNPL_ROOT=/path/to/your/pnpl-workspace
+export WORKSPACE_ROOT=/path/to/your/workspace
+export LIBRIBRAIN_DEEP_PATH=/path/to/libribrain_deep
+export LIBRIBRAIN_BROAD_PATH=/path/to/libribrain_broad
+```
+
+Set only the variables needed by the script you run.
+
 ## Checkpoints
 
 The files under `checkpoints/lfs/` are Git LFS pointers. The checkpoint names
 and hashes are listed in `checkpoints/CHECKPOINT_MANIFEST.csv`. The pointers
 do not contain the model weights.
 
-To make these checkpoints downloadable, the actual `.ckpt` files have to be
-uploaded to GitHub LFS or another suitable archive/release location. The
-download links should then be added to the README.
+Large checkpoint objects are not included in this GitHub repository. They need
+to be downloaded or uploaded to another approved checkpoint host because some
+individual files are several GB and may exceed GitHub repository/release
+limits. Verify actual objects with `CHECKPOINT_MANIFEST.csv` and do not replace
+a checkpoint silently.
 
 ## Results
 
